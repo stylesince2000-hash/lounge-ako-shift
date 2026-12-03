@@ -35,6 +35,13 @@ body{
 .screen.active{display:flex}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
+/* Developer log swipe actions */
+.log-swipe{position:relative;overflow:hidden;border-radius:22px;max-width:400px;background:#b54b50}
+.log-swipe .card{position:relative;max-width:none;touch-action:pan-y;user-select:none;transition:transform .2s ease}
+.log-delete{position:absolute;right:0;top:0;bottom:0;width:80px;border:0;background:transparent;color:white;font:inherit;font-weight:700;cursor:pointer}
+.log-swipe.ready{background:#942f35}
+.log-swipe:focus-within .card{transform:translateX(-80px)}
+
 /* Header */
 .topbar{
   position:sticky;top:0;z-index:30;
@@ -505,7 +512,7 @@ const LS_KEY = "cafeShift_v1";
 const ROOM_KEY = "cafeShift_room";
 const PREF_KEY = "cafeShift_remember";  // "1"/"0" : ログイン保持の希望
 const SESS_KEY = "cafeShift_session";   // {role, empId} : 自動ログイン用
-const APP_VERSION = "2026.07.04-64";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
+const APP_VERSION = "2026.07.04-65";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
 let soundOn = localStorage.getItem("cafeShift_sound")!=="0";  // 操作音 ON/OFF（この端末ごと・既定ON）
 /* 管理者ログイン通知（開発者だけ受信）。GASをデプロイしたら /exec URL をここに貼る。空なら何もしない */
 const LOGIN_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbxbhtflLJNoXtsI-xe7Jw5FZfgWrVXiftQ4wIbtwkMCaBPKtH72a180RNSKkFMFKHKD/exec";
@@ -839,6 +846,71 @@ function markAllLogRead(silent){
   updateDevUI();                                  // 🔧ボタンの未読バッジを更新
   if(!silent){ renderDevLog(); toast("すべて既読にしました"); }
 }
+// Use stable log IDs so updates or reordering cannot delete another entry.
+function deleteLogEntry(id){
+  if(!isDev || !id) return;
+  const logs=store.loginLog||[];
+  if(!logs.some(e=>e.id===id)) return;
+  store.loginLog=logs.filter(e=>e.id!==id);
+  persist(); updateDevUI(); renderDevLog(); toast("ログイン履歴を1件削除しました");
+}
+function attachLogSwipe(el, logs){
+  el.querySelectorAll(".list > .card").forEach((card,i)=>{
+    const entry=logs[i];
+    if(!entry || !entry.id) return;
+    const wrap=document.createElement("div"), button=document.createElement("button");
+    wrap.className="log-swipe";
+    button.className="log-delete"; button.type="button"; button.textContent="削除";
+    button.setAttribute("aria-label",(entry.name||"このログ")+"の履歴を削除");
+    button.onclick=()=>deleteLogEntry(entry.id);
+    card.replaceWith(wrap); wrap.append(button,card);
+    let gesture=null, opened=false;
+    const settle=()=>{
+      card.style.transition="transform .2s ease";
+      card.style.transform="translateX("+(opened?-80:0)+"px)";
+      wrap.classList.remove("ready");
+    };
+    card.addEventListener("pointerdown",e=>{
+      if(!e.isPrimary || e.button!==0) return;
+      gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),axis:null,dx:0};
+      card.style.transition="none";
+    });
+    card.addEventListener("pointermove",e=>{
+      if(!gesture || gesture.id!==e.pointerId) return;
+      const dx=e.clientX-gesture.x, dy=e.clientY-gesture.y;
+      if(!gesture.axis){
+        if(Math.max(Math.abs(dx),Math.abs(dy))<10) return;
+        gesture.axis=Math.abs(dx)>Math.abs(dy)*1.3?"x":"y";
+        if(gesture.axis==="x") card.setPointerCapture(e.pointerId);
+      }
+      if(gesture.axis!=="x") return;
+      gesture.dx=dx;
+      const distance=Math.max(0,Math.min(wrap.clientWidth,(opened?80:0)-dx));
+      card.style.transform="translateX(-"+distance+"px)";
+      wrap.classList.toggle("ready",-dx>=Math.max(140,wrap.clientWidth*.55));
+    });
+    const finish=(e,cancelled)=>{
+      if(!gesture || gesture.id!==e.pointerId) return;
+      const g=gesture; gesture=null;
+      if(card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId);
+      if(!cancelled && g.axis==="x"){
+        const distance=-g.dx, elapsed=Math.max(1,performance.now()-g.t);
+        if(distance>=Math.max(140,wrap.clientWidth*.55) || (distance>=90 && distance/elapsed>=.7)){
+          deleteLogEntry(entry.id); return;
+        }
+        opened=(opened?80:0)+distance>40;
+      }
+      settle();
+    };
+    card.addEventListener("pointerup",e=>finish(e,false));
+    card.addEventListener("pointercancel",e=>finish(e,true));
+    card.addEventListener("lostpointercapture",e=>finish(e,true));
+    card.addEventListener("pointerleave",e=>{
+      if(gesture && !card.hasPointerCapture(e.pointerId)) finish(e,true);
+    });
+  });
+}
+
 function renderDevLog(){
   const el=document.getElementById("devLogList");
   const logs=(store.loginLog||[]).filter(function(e){return !e.dev;}).slice().reverse();  // 開発者ログインは表示しない
@@ -861,8 +933,9 @@ function renderDevLog(){
     const cardStyle="padding:12px 14px"+(isAdmin?";border:1.6px solid var(--coffee);background:#f3ece2":"")+(ur?";border-left:5px solid #2b6cb0":"");
     h+='<div class="card" style="'+cardStyle+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:14px;color:var(--espresso)">'+dt+'</b><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+urPill+'<span class="pill '+badge+'">'+roleLabel+'</span></span></div>'+(e.name?'<div style="font-size:13.5px;color:var(--espresso);font-weight:500;margin-top:4px">👤 '+esc(e.name)+'</div>':'')+'<div style="font-size:12.5px;color:var(--muted);margin-top:5px">📍 '+esc(e.loc||"不明")+(e.ip?' ・ IP '+esc(e.ip):'')+'</div></div>';
   });
-  h+='</div>';
+  h+='</div><p class="count-note">左へスワイプで削除ボタン／大きく・素早くスワイプで即削除</p>';
   el.innerHTML=h;
+  attachLogSwipe(el, logs);
 }
 
 /* ===================== NOTICE (伝達事項) ===================== */
