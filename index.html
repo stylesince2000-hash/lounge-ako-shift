@@ -512,7 +512,7 @@ const LS_KEY = "cafeShift_v1";
 const ROOM_KEY = "cafeShift_room";
 const PREF_KEY = "cafeShift_remember";  // "1"/"0" : ログイン保持の希望
 const SESS_KEY = "cafeShift_session";   // {role, empId} : 自動ログイン用
-const APP_VERSION = "2026.07.04-67";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
+const APP_VERSION = "2026.07.04-68";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
 let soundOn = localStorage.getItem("cafeShift_sound")!=="0";  // 操作音 ON/OFF（この端末ごと・既定ON）
 /* 管理者ログイン通知（開発者だけ受信）。GASをデプロイしたら /exec URL をここに貼る。空なら何もしない */
 const LOGIN_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbxbhtflLJNoXtsI-xe7Jw5FZfgWrVXiftQ4wIbtwkMCaBPKtH72a180RNSKkFMFKHKD/exec";
@@ -889,14 +889,14 @@ function attachLogSwipe(el, logs){
       gesture.dx=dx;
       const distance=Math.max(0,Math.min(wrap.clientWidth,(opened?80:0)-dx));
       card.style.transform="translateX(-"+distance+"px)";
-      wrap.classList.toggle("ready",-dx>=Math.max(150,wrap.clientWidth*.6));
+      wrap.classList.toggle("ready",-dx>=Math.max(135,wrap.clientWidth*.53));
     };
     const finish=cancelled=>{
       if(!gesture) return;
       const g=gesture; gesture=null;
       if(!cancelled && g.axis==="x"){
         const distance=-g.dx, elapsed=Math.max(1,performance.now()-g.t);
-        if(distance>=Math.max(150,wrap.clientWidth*.6) || (distance>=Math.max(120,wrap.clientWidth*.4) && distance/elapsed>=.85)){
+        if(distance>=Math.max(135,wrap.clientWidth*.53) || (distance>=Math.max(110,wrap.clientWidth*.35) && distance/elapsed>=.85)){
           deleteLogEntry(entry.id); return;
         }
         opened=(opened?80:0)+distance>28;
