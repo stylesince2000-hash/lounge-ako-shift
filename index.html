@@ -344,6 +344,35 @@ input.pin::placeholder{letter-spacing:10px}
 @media(max-width:350px){#login[data-holiday]{padding:17px}#login[data-holiday] .login-card{padding-inline:20px}.ako-greeting{font-size:19px}}
 @media(min-width:700px){.ako-night .chain.left{left:13%}.ako-night .chain.right{right:13%}}
 
+
+/* 1月1日〜7日・紅白梅と水引 */
+#login[data-newyear]{animation:none;isolation:isolate;--shu:#9b3023;--warm:#faf5ed;--deep:#532b20}
+.ako-january{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 45% 36%,#fffcf3,#fbf1d8 62%,#e7c689 120%);z-index:0}
+.ako-january svg{display:block;position:absolute}
+.ako-january .branch{width:clamp(211px,62%,520px);left:0;top:-2px}
+.ako-january .branch.last{top:auto;bottom:0;left:auto;right:0;transform:rotate(180deg);width:clamp(180px,48%,460px)}
+.ako-january .full{width:100%;height:100%}
+.ako-january .paper{width:100%;height:100%;mix-blend-mode:multiply;opacity:.16}
+.ako-january i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(.74 * var(--s));background:linear-gradient(120deg,#ae7735,#fff6ae 55%,#d49a44);animation:ako-glint var(--d) var(--offset) infinite ease-in-out;transform:rotate(var(--r));pointer-events:none}
+@keyframes ako-glint{0%,100%{opacity:.36;transform:rotate(var(--r)) translateY(2px)}50%{opacity:.95;transform:rotate(calc(var(--r) + 24deg)) translateY(-5px)}}
+#login[data-newyear] .login-card{z-index:1;position:relative;background:linear-gradient(145deg,#fffffc,#fffaf1);border-radius:16px;padding:37px 26px 14px;box-shadow:0 13px 40px #7a532123,0 1px 5px #87613319}
+#login[data-newyear] .login-card:before{content:"";pointer-events:none;position:absolute;inset:7px;border-radius:10px;border:1px solid #c99d506b}
+#login[data-newyear] .login-card img{margin:4px auto 4px!important;width:230px!important}
+#login[data-newyear] .brand-tag{display:none}
+.ako-cord{position:absolute;width:100%;top:-19px;left:0;height:65px;pointer-events:none}
+.ako-gasho{display:flex;align-items:center;justify-content:center;gap:13px;font:600 20px/1.5 "Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;color:var(--shu);margin:6px 0 19px}
+.ako-gasho span{padding-left:.36em;letter-spacing:.36em;white-space:nowrap}
+.ako-gasho:before,.ako-gasho:after{content:"";width:41px;height:1px;background:linear-gradient(to right,transparent,#bc903d)}
+.ako-gasho:after{transform:rotate(180deg)}
+#login[data-newyear] .seg{background:#eee6d9}
+#login[data-newyear] .seg button.on{color:var(--shu)}
+#login[data-newyear] .btn-primary{background:linear-gradient(115deg,#ae3c30,#87291e);color:#fffaf0;box-shadow:0 4px 10px #63210e23}
+#login[data-newyear] input.pin{background:var(--warm)}
+#login[data-newyear] .remember input{accent-color:var(--shu)}
+#login[data-newyear] .err{margin-top:6px}
+#login[data-newyear] #loginHint:empty{margin-top:0}
+@media (max-width:350px){#login[data-newyear]{padding:17px}#login[data-newyear] .login-card{padding-inline:20px}}
+@media (prefers-reduced-motion:reduce){.ako-january i{animation:none;opacity:.8}}
 </style>
 </head>
 <body>
@@ -521,8 +550,8 @@ input.pin::placeholder{letter-spacing:10px}
 <div id="landscapeView"></div>
 
 <script>
-// 日本時間。年をまたいでも12月24日・25日の入店画面だけに適用。
-(function akoChristmas(){
+// 入店画面の季節飾り。端末のタイムゾーンにかかわらず日本時間の午前0時で切り替える。
+(function akoSeasonalLogin(){
  const login=document.getElementById("login"),card=login.querySelector(".login-card");
  const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
  const svg=(cls,box,inside,extra="")=>'<svg class="'+cls+'" viewBox="'+box+'" '+extra+' aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+inside+'</svg>';
@@ -568,7 +597,7 @@ input.pin::placeholder{letter-spacing:10px}
    landscape+='<path d="M0 253Q135 211 273 253T440 237V300H0Z" fill="'+("#eef4f6")+'"/><path d="M0 264Q123 294 293 257Q358 244 440 259V300H0Z" fill="'+("#ffffff")+'"/>';
    return svg("ako-woods","0 0 440 300",landscape,'preserveAspectRatio="none"');
  }
- function draw(){
+ function drawChristmas(){
    login.dataset.holiday="white";
    const sky=document.createElement("div");
    sky.className="ako-night";sky.setAttribute("aria-hidden","true");
@@ -589,16 +618,41 @@ input.pin::placeholder{letter-spacing:10px}
    card.insertAdjacentHTML("beforeend",svg("ako-branch","0 0 102 76",sprig)+svg("ako-branch right","0 0 102 76",sprig));
    card.querySelector(".brand-tag").insertAdjacentHTML("afterend",'<div class="ako-greeting" lang="en">Merry Christmas</div>');
  }
+ function drawNewYear(){
+  const svg=(cls,box,inside,stretch=true)=>'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="'+cls+'" viewBox="'+box+'" '+(stretch?'preserveAspectRatio="none"':'')+'>'+inside+'</svg>';
+  const go=(x,y,s,deg,inner)=>'<g transform="translate('+x+' '+y+') rotate('+deg+') scale('+s+')">'+inner+'</g>';
+  const gold='<defs><linearGradient id="nyGold" x1="0" x2="1" y1="0" y2=".65"><stop stop-color="#b48028"/><stop offset=".24" stop-color="#f6d893"/><stop offset=".59" stop-color="#c39039"/><stop offset=".85" stop-color="#f4da8a"/><stop offset="1" stop-color="#ab7125"/></linearGradient><linearGradient id="nyPetal" x1="0" x2=".7" y1="0" y2="1"><stop stop-color="#cf443a"/><stop offset="1" stop-color="#9b191e"/></linearGradient></defs>';
+  const plum=(c)=>repeat(5,i=>go(0,0,1,i*72,'<path d="M0 2 C-4-1 -11-9 -6-14 C-2-19 6-17 7-12 C9-6 4-2 0 2" fill="'+c+'" stroke="#b08741" stroke-width=".25"/>'))+'<circle r="3.3" fill="#d29b44"/>'+repeat(13,i=>go(0,0,1,i*360/13,'<path d="M0 0 v-'+(5+i%3)+'" stroke="#e7ba5e" stroke-width=".65"/><circle cy="-'+(5+i%3)+'" r=".85" fill="#dfac42"/>'));
+  const wood='<g fill="#6a4432"><path d="M-5 124L58 72L99 64L147 28L201 33L156 28L172 10L147 25L95 59L54 65L-8 103Z"/><path d="M35 90L58 45L68 26L72-6L66-6L64 21L49 44L25 84 M64 68L109 28L115 8L106 26Z M74 63L151 73L180 59L149 70L87 59Z M116 49L127 23L125-7L129-5L131 24L121 51Z M8 102L61 100L66 99L91 118L66 96L14 94Z"/></g>';
+  const flowering=wood+[[36,84,1.24,9,0],[54,54,.75,4,1],[65,23,1.04,18,0],[68,73,.91,55,1],[94,61,1.07,0,0],[128,23,.65,40,1],[148,30,.85,-8,0],[152,70,.8,0,1],[62,99,.63,24,0],[87,114,.5,1,1],[185,31,.51,3,1],[13,54,.6,0,1]].map(([x,y,s,r,c])=>go(x,y,s,r,plum(c?"#fffdf5":"url(#nyPetal)"))).join("")+[[110,18],[128,67],[175,57],[103,35],[42,39],[78,12],[165,10],[10,123]].map(([x,y])=>go(x,y,1,x,'<ellipse rx="4" ry="5" fill="#b82f27"/><path d="M-3 2l4 3L3 1" fill="#b18136"/>')).join("");
+  const mist='<path fill="url(#nyGold)" d="M0 0h80a3 3 0 0 1 0 6H67a2 2 0 0 0 0 4h39a3 3 0 0 1 0 6H58a2 2 0 0 0 0 4h15a2 2 0 0 1 0 4H1a2 2 0 0 1 0-4h17a2 2 0 0 0 0-4H-6a3 3 0 0 1 0-6h50a2 2 0 0 0 0-4H0a3 3 0 0 1 0-6"/>';
+  const plumScene=svg("full","0 0 390 844",'<defs><pattern id="nyShippo" width="48" height="48" patternUnits="userSpaceOnUse">'+repeat(4,i=>'<circle cx="'+(i%2*48)+'" cy="'+(i>1?48:0)+'" r="24" fill="none" stroke="#b8964d" stroke-width=".7"/>')+'<circle cx="24" cy="24" r="24" fill="none" stroke="#b8964d" stroke-width=".7"/></pattern></defs><path d="M0 493Q90 647 230 636T400 770V844H0Z" fill="#f4e1b7"/><path d="M0 480Q90 622 230 636T400 770" fill="none" stroke="url(#nyGold)" stroke-width="2"/><path d="M405-12H125Q291 49 298 180L390 342Z M0 621Q160 724 358 780L390 844H0Z" fill="url(#nyShippo)" opacity=".25"/><path fill="url(#nyGold)" d="M0 792Q110 653 290 748T416 719V844H0Z"/><path fill="#a53528" d="M0 806Q110 668 290 754T416 725V844H0Z"/><path opacity=".57" fill="url(#nyShippo)" d="M0 806Q110 668 290 754T416 725V844H0Z"/>'+go(302,61,.95,0,mist)+go(-40,744,.72,0,mist)+go(282,112,1,0,plum("url(#nyGold)"))+go(316,138,.55,22,plum("#fffcf4"))+go(165,766,.9,11,plum("#fffaf0"))+go(139,795,.53,12,plum("url(#nyGold)")))+svg("branch","0 0 218 145",flowering,false)+svg("branch last","0 0 218 145",flowering,false);
+  const cord=svg("ako-cord","0 0 342 65",repeat(3,i=>'<path d="M0 '+(32+i*2)+'H160 M182 '+(32+i*2)+'H342" stroke="'+["#b43529","#dfb265","#c99a50"][i]+'" stroke-width="1.15"/>')+repeat(5,i=>go(171,34,1,72*i,'<path d="M-2 4C-19-18 -1-27 7-17C15-8 5-3 -4 6" fill="#fffcf4" stroke="#ac3027" stroke-width="2.1"/><path d="M0 3C-15-15 -1-23 5-16C12-6 4-5 -4 6" fill="none" stroke="#d6a64d" stroke-width="1.35"/>'))+'<circle cx="171" cy="34" r="4" fill="#bc3a2d" stroke="#f4da8d"/>');
+  const bg=document.createElement("div");bg.className="ako-january";bg.setAttribute("aria-hidden","true");
+  bg.innerHTML=svg("full","0 0 1 1",gold)+plumScene+
+  svg("paper","0 0 390 844",'<filter id="nyGrain"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#nyGrain)" opacity=".72"/>')+
+  repeat(83,i=>'<i style="--x:'+((i*61.81+1)%100)+'%;--y:'+((i*43.35+7)%100)+'%;--s:'+(2+i%5)+'px;--r:'+(i*33%90)+'deg;--d:'+(4+i%6)+'s;--offset:-'+(i%7)+'s"></i>');
+  login.dataset.newyear="plum";
+  login.prepend(bg);card.insertAdjacentHTML("beforeend",cord);
+  card.querySelector(".brand-tag").insertAdjacentHTML("afterend",'<div class="ako-gasho"><span>謹賀新年</span></div>');
+ }
  let timer;
  function update(){
    clearTimeout(timer);
    const jst=new Date(Date.now()+9*3600000);
-   const festive=(jst.getUTCMonth()===11 && [24,25].includes(jst.getUTCDate()));
-   if(festive && !login.dataset.holiday)draw();
-   if(!festive && login.dataset.holiday){
+   const month=jst.getUTCMonth()+1, day=jst.getUTCDate();
+   const christmas=month===12 && (day===24 || day===25);
+   const newYear=month===1 && day<=7;
+   if(!christmas && login.dataset.holiday){
      delete login.dataset.holiday;
      login.querySelectorAll(".ako-night,.ako-branch,.ako-greeting").forEach(item=>item.remove());
    }
+   if(!newYear && login.dataset.newyear){
+     delete login.dataset.newyear;
+     login.querySelectorAll(".ako-january,.ako-cord,.ako-gasho").forEach(item=>item.remove());
+   }
+   if(christmas && !login.dataset.holiday)drawChristmas();
+   if(newYear && !login.dataset.newyear)drawNewYear();
    timer=setTimeout(update,86400000-jst.getTime()%86400000);
  }
  update();
@@ -631,7 +685,7 @@ const LS_KEY = "cafeShift_v1";
 const ROOM_KEY = "cafeShift_room";
 const PREF_KEY = "cafeShift_remember";  // "1"/"0" : ログイン保持の希望
 const SESS_KEY = "cafeShift_session";   // {role, empId} : 自動ログイン用
-const APP_VERSION = "2026.12.25-69";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
+const APP_VERSION = "2026.12.25-70";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
 let soundOn = localStorage.getItem("cafeShift_sound")!=="0";  // 操作音 ON/OFF（この端末ごと・既定ON）
 /* 管理者ログイン通知（開発者だけ受信）。GASをデプロイしたら /exec URL をここに貼る。空なら何もしない */
 const LOGIN_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbxbhtflLJNoXtsI-xe7Jw5FZfgWrVXiftQ4wIbtwkMCaBPKtH72a180RNSKkFMFKHKD/exec";
