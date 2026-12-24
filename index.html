@@ -313,36 +313,47 @@ input.pin::placeholder{letter-spacing:10px}
 .day .ls-add{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;color:#fff;background:var(--green);border-radius:5px;padding:0 4px;line-height:1.5;pointer-events:none;white-space:nowrap}
 @media (orientation:portrait){#landscapeView{display:none !important}}
 
-/* Lounge 亜子 · 12月24日・25日のログイン画面 */
-#login[data-holiday]{animation:none;isolation:isolate;--champagne:#b79b69;--fir:#8faaa8;--ribbon:#c3a36c;--writing:#906835}
-#login[data-holiday] .login-card{position:relative;padding-top:37px;padding-bottom:13px;z-index:1;background:linear-gradient(160deg,#fffefdfc,#fffcf7fa);box-shadow:0 17px 48px #43576628,0 3px 12px #6648290e}
-#login[data-holiday] .login-card:before{content:"";position:absolute;inset:7px;border:1px solid #c9ab726e;border-radius:16px;pointer-events:none}
-#login[data-holiday] .login-card img{margin:7px auto 0!important}
+/* 12月24日・25日。額縁部分だけを使い、入力欄とロゴは通常版のまま。 */
+#login[data-holiday]{animation:none;isolation:isolate;padding:0;--art:min(100vw,460px);--art:min(100vw,460px,max(370px,48svh));--u:calc(var(--art)/841)}
+.ako-night{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,#8d281b 0%,#530b09 46%,#260304 85%);overflow:hidden}
+#login[data-holiday] .login-card{
+  --top:calc(452 * var(--u));--foot:calc(447 * var(--u));--edge:calc(90 * var(--u));
+  position:relative;isolation:isolate;flex:none;width:var(--art);max-width:100%;
+  padding:var(--top) calc(105 * var(--u)) var(--foot);border-radius:0;
+  box-shadow:0 0 48px #2600004a;background:transparent;
+}
+#login[data-holiday] .login-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(#fff9ef,#fff7ec) center / 82% calc(100% - var(--top) - var(--foot) + 8px) no-repeat;
+  border:1px solid transparent;
+  border-image:url("christmas-bordeaux.webp") 452 90 447 / var(--top) var(--edge) var(--foot) stretch;
+}
+#login[data-holiday] .login-card img{width:81%!important;max-width:252px!important;margin:4px auto 0!important}
 #login[data-holiday] .brand-tag{display:none}
-#login[data-holiday] .seg{background:#f0e9df}
-#login[data-holiday] .btn-primary{background:linear-gradient(116deg,#805b40,#563726);color:#fffaf4}
-#login[data-holiday] .err{margin-top:6px}
-#login[data-holiday] #loginHint:empty{margin-top:0}
-.ako-greeting{color:var(--writing);font:italic 21px/1.3 Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.5px;margin:4px auto 22px}
-.ako-greeting:after,.ako-greeting:before{content:"";height:1px;width:28px;background:linear-gradient(to right,transparent,var(--champagne))}
+.ako-greeting{display:flex;align-items:center;justify-content:center;gap:7px;color:#c28e46;font-size:16px;line-height:1;margin:12px 0 20px}
+.ako-greeting:after,.ako-greeting:before{content:"";height:1px;width:44px;background:linear-gradient(to right,transparent,#bc8b3d)}
 .ako-greeting:after{transform:rotate(180deg)}
-.ako-branch{pointer-events:none;width:30%;max-width:125px;position:absolute;top:-3px;left:-4px}
-.ako-branch.right{left:auto;right:-4px;transform:scaleX(-1)}
-.ako-night{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;user-select:none;background:radial-gradient(ellipse at 48% 65%,#fff9ed 0%,#e4edef 54%,#bfd2da 88%,#a9c2cf 115%)}
-.ako-woods{position:absolute;bottom:-1px;left:50%;width:100%;min-width:410px;height:clamp(235px,35vh,440px);transform:translateX(-50%)}
-.ako-night .glint{position:absolute;opacity:.9}
-.ako-night .chain{position:absolute;top:-1px;height:clamp(70px,16svh,170px);width:auto;max-width:37%}
-.ako-night .chain.left{left:4%}.ako-night .chain.right{right:3%;transform:scaleX(-1);height:clamp(65px,13svh,133px)}
-.ako-flurry{position:absolute;inset:0}
-.ako-flurry i{display:block;position:absolute;border-radius:50%;background:white;width:var(--s);height:var(--s);top:-24px;left:var(--x);opacity:var(--a);animation:ako-fall var(--d) var(--delay) linear infinite;box-shadow:0 0 4px #fff9}
-.ako-flurry .soft{filter:blur(1.3px)}
-.ako-flurry i.crystal{background:none;box-shadow:none;color:white}
-.ako-flurry svg{width:100%;height:100%;display:block}
-@keyframes ako-fall{0%{transform:translate3d(0,0,0) rotate(0)}33%{transform:translate3d(17px,calc(33vh + 16px),0) rotate(40deg)}66%{transform:translate3d(-13px,calc(66vh + 32px),0) rotate(80deg)}100%{transform:translate3d(5px,calc(100vh + 48px),0) rotate(135deg)}}
+#login[data-holiday] .seg{background:#f2e6d6}
+#login[data-holiday] .btn-primary{background:linear-gradient(116deg,#855337,#56311e);color:#fffbf4}
+#login[data-holiday] .err{min-height:0;margin:6px 0 0}
+#login[data-holiday] #loginHint:empty{margin-top:0}
+/* 雪は飾りの上と左右の外縁のみ。タップや入力を妨げない。 */
+.ako-flurry{container-type:size;--drop:max(110vh,1000px);position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
+  --snow-mask:linear-gradient(black,black calc(var(--top)*.72),transparent calc(var(--top)*.8),transparent calc(100% - var(--foot)*.8),black calc(100% - var(--foot)*.72)),linear-gradient(90deg,black 4%,transparent 6%,transparent 94%,black 96%);
+  -webkit-mask-image:var(--snow-mask);mask-image:var(--snow-mask)}
+.ako-flurry i{position:absolute;display:block;top:-15px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fffefb;opacity:var(--a);box-shadow:0 0 4px #fff8;animation:ako-fall var(--d) var(--delay) linear infinite}
+@supports (height:100cqh){.ako-flurry i{--drop:calc(100cqh + 32px)}}
+.ako-flurry .soft{filter:blur(1px)}
+@keyframes ako-fall{0%{transform:translate3d(0,0,0)}33%{transform:translate3d(12px,calc(var(--drop)*.33),0)}66%{transform:translate3d(-10px,calc(var(--drop)*.66),0)}100%{transform:translate3d(6px,var(--drop),0)}}
 @media(prefers-reduced-motion:reduce){.ako-flurry i{animation:none;top:var(--rest)}}
-@media(max-height:720px){.ako-night .chain{height:10svh}.ako-night .chain.right{height:8svh}#login[data-holiday] .login-card{padding-top:25px}.ako-greeting{margin-bottom:14px}}
-@media(max-width:350px){#login[data-holiday]{padding:17px}#login[data-holiday] .login-card{padding-inline:20px}.ako-greeting{font-size:19px}}
-@media(min-width:700px){.ako-night .chain.left{left:13%}.ako-night .chain.right{right:13%}}
+@media(max-height:780px){
+ #login[data-holiday] .login-card img{width:66%!important}
+ #login[data-holiday] .seg,#login[data-holiday] .field{margin-bottom:12px}
+ #login[data-holiday] .remember{margin-top:10px}
+ #login[data-holiday] input.pin{padding-block:9px}
+ .ako-greeting{margin:5px auto 11px}
+}
+@media(max-width:350px){#login[data-holiday] .remember{font-size:12px}#login[data-holiday] .field label{font-size:12px}}
 
 
 /* 1月1日〜7日・紅白梅と水引 */
@@ -554,69 +565,19 @@ input.pin::placeholder{letter-spacing:10px}
 (function akoSeasonalLogin(){
  const login=document.getElementById("login"),card=login.querySelector(".login-card");
  const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
- const svg=(cls,box,inside,extra="")=>'<svg class="'+cls+'" viewBox="'+box+'" '+extra+' aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+inside+'</svg>';
- const crystal=(cls="")=>svg(cls,"-12 -12 24 24",repeat(6,i=>'<path transform="rotate('+(60*i)+')" d="M0 0V-11 M-3-8L0-5L3-8 M-2-4L0-2L2-4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>'));
- function branches(){
-   const twig='<path d="M0 0Q25 -5 55 0" fill="none" stroke="#827249" stroke-width=".95"/>'+repeat(16,i=>{
-     const x=2+i*3,a=x+11-i*.26,y=Math.sin(i*.42)*1.5;
-     return '<path d="M'+x+' -1Q'+(x+4)+' -6 '+a+' '+(-8+i*.32+y)+' M'+(x+1)+' -1Q'+(x+6)+' 3 '+(a+2)+' '+(7-i*.31-y)+'" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round"/>';
-   });
-   return '<g color="var(--fir)"><g transform="translate(24 19) rotate(-10)">'+twig+'</g><g transform="translate(20 21) rotate(84) scale(.83)">'+twig+'</g><g transform="translate(24 21) rotate(22) scale(.68)" opacity=".78">'+twig+'</g></g>'+
-   '<path d="M25 19Q56 33 94 10M21 23Q26 45 10 58" fill="none" stroke="var(--champagne)" stroke-width="1"/>'+
-   '<g fill="var(--champagne)"><ellipse cx="80" cy="14" rx="5" ry="1.7" transform="rotate(-34 80 14)"/><ellipse cx="86" cy="16" rx="4" ry="1.6"/><path d="M90 26l1.2 4 4 1-4 1-1.2 4-1-4-4-1 4-1z"/></g>'+
-   [[17,18],[27,16],[23,26]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5.2" fill="var(--ribbon)" stroke="#fff8e8" stroke-width=".5"/><circle cx="'+(x-1.6)+'" cy="'+(y-2)+'" r="1.3" fill="#fff4dbb5"/>').join("");
- }
- function chains(side){
-   const id="akoBall"+side;
-   const line="#ae8b50";
-   const orb=["#fffffd","#edf4f6","#bbced5","#fafcfb"];
-   const defs='<defs><radialGradient id="'+id+'" cx=".33" cy=".28" r=".78">'+orb.map((c,i)=>'<stop offset="'+[0,.47,.86,1][i]+'" stop-color="'+c+'"/>').join("")+'</radialGradient></defs>';
-   function hang(x,y,type){
-     const thread='<path d="M'+x+' 0V'+y+'" stroke="'+line+'" opacity=".84" stroke-width=".85"/>';
-     let ornament;
-     if(type===1)ornament='<rect x="-4" y="-7" width="8" height="6" fill="'+line+'" rx="1"/><circle cy="13" r="16" fill="url(#'+id+')" stroke="'+line+'" stroke-width=".6"/><path d="M-2-3Q-20 13-2 29M2-3Q20 13 2 29M0-3V29" fill="none" stroke="'+("#b39663")+'" opacity=".75" stroke-width=".8"/>';
-     else if(type===2)ornament='<g fill="'+line+'"><path d="M0-3L3 7L12 10L3 13L0 23L-3 13L-12 10L-3 7Z"/><circle cy="32" r="1.8"/></g>';
-     else ornament='<g color="'+("#fff")+'"><g transform="translate(0 12)">'+repeat(6,i=>'<path transform="rotate('+(60*i)+')" d="M0 0V-15M-5-11L0-6L5-11M-2-6L0-3L2-6" stroke="currentColor" stroke-width="1.45" fill="none"/>')+'</g></g>';
-     return thread+'<g transform="translate('+x+' '+y+')">'+ornament+'</g>';
-   }
-   return svg("chain "+side,"0 0 136 159",defs+hang(13,side==="left"?49:93,2)+hang(57,side==="left"?101:64,1)+hang(109,side==="left"?44:110,3));
- }
- function forest(){
-   const tree='<path d="M0 0L-6 16L-3 15L-11 29L-7 28L-16 43L-10 41L-21 60L-14 57L-27 77L-18 73L-31 92L-10 89L-2 91V100H2V91L12 89L31 92L18 73L27 77L14 57L21 60L10 41L16 43L7 28L11 29L3 15L6 16Z"/>';
-   const colors=["#c0d2d7","#abc2ca","#789ba5"];
-   const smoke="#f9fcff";
-   let landscape='<defs><g id="akoFir">'+tree+'</g><linearGradient id="akoFog" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+smoke+'" stop-opacity="0"/><stop offset="1" stop-color="'+smoke+'"/></linearGradient></defs>';
-   for(let layer=0;layer<3;layer++){
-     landscape+='<g fill="'+colors[layer]+'">'+repeat(30,i=>{
-       const x=i*17-24+layer*6;
-       const edge=Math.pow(Math.min(1,Math.abs(x-220)/220),4);
-       const h=35+((i*41+layer*31)%53)+edge*(105-layer*17);
-       return '<use href="#akoFir" transform="translate('+x+' '+(210+layer*31-h)+') scale('+(h/130)+' '+(h/100)+')"/>';
-     })+'</g><rect y="'+(108+layer*24)+'" width="440" height="142" fill="url(#akoFog)" opacity="'+0.89+'"/>';
-   }
-   landscape+='<path d="M0 253Q135 211 273 253T440 237V300H0Z" fill="'+("#eef4f6")+'"/><path d="M0 264Q123 294 293 257Q358 244 440 259V300H0Z" fill="'+("#ffffff")+'"/>';
-   return svg("ako-woods","0 0 440 300",landscape,'preserveAspectRatio="none"');
- }
  function drawChristmas(){
-   login.dataset.holiday="white";
+   login.dataset.holiday="bordeaux";
    const sky=document.createElement("div");
-   sky.className="ako-night";sky.setAttribute("aria-hidden","true");
-   const stellar=repeat(32,i=>{
-    const x=(i*61+7)%99,y=(i*i*13+17)%98,w=5+i%4*3;
-    return svg("glint","0 0 20 20",'<path fill="'+("#fff")+'" d="M10 0L11.6 8.4L20 10L11.6 11.6L10 20L8.4 11.6L0 10L8.4 8.4Z"/>','style="left:'+x+'%;top:'+y+'%;width:'+w+'px"');
-   });
-   const snow=repeat(Math.min(142,Math.max(72,Math.floor(innerWidth/5))),i=>{
-     const ice=i%14===0;
-     const size=ice?12+(i%9):1.6+((i*17)%13)*.3;
-     const speed=ice?23:10+((i*29)%12);
-     const top=(i*37.31+15)%100;
-     return '<i class="'+(ice?"crystal":i%6===0?"soft":"")+'" style="--s:'+size+'px;--x:'+((i*61.8+1)%100)+'%;--a:'+(.4+i%6*.1)+';--d:'+speed+'s;--delay:-'+speed*top/100+'s;--rest:'+top+'%">'+(ice?crystal():"")+'</i>';
-   });
-   sky.innerHTML=forest()+stellar+chains("left")+chains("right")+'<div class="ako-flurry">'+snow+'</div>';
+   sky.className="ako-night";
+   sky.setAttribute("aria-hidden","true");
    login.prepend(sky);
-   const sprig=branches();
-   card.insertAdjacentHTML("beforeend",svg("ako-branch","0 0 102 76",sprig)+svg("ako-branch right","0 0 102 76",sprig));
-   card.querySelector(".brand-tag").insertAdjacentHTML("afterend",'<div class="ako-greeting" lang="en">Merry Christmas</div>');
+   const snow=repeat(86,i=>{
+     const size=1.35+((i*17)%13)*.27;
+     const duration=12+((i*29)%12), top=(i*37.31+15)%100;
+     return '<i class="'+(i%6===0?"soft":"")+'" style="--s:'+size+'px;--x:'+((i*61.8+1)%100)+'%;--a:'+(.42+i%6*.095)+';--d:'+duration+'s;--delay:-'+duration*top/100+'s;--rest:'+top+'%"></i>';
+   });
+   card.insertAdjacentHTML("beforeend",'<div class="ako-flurry" aria-hidden="true">'+snow+'</div>');
+   card.querySelector(".brand-tag").insertAdjacentHTML("afterend",'<div class="ako-greeting" role="img" lang="en" aria-label="Merry Christmas">✦</div>');
  }
  function drawNewYear(){
   const svg=(cls,box,inside,stretch=true)=>'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="'+cls+'" viewBox="'+box+'" '+(stretch?'preserveAspectRatio="none"':'')+'>'+inside+'</svg>';
@@ -645,7 +606,7 @@ input.pin::placeholder{letter-spacing:10px}
    const newYear=month===1 && day<=7;
    if(!christmas && login.dataset.holiday){
      delete login.dataset.holiday;
-     login.querySelectorAll(".ako-night,.ako-branch,.ako-greeting").forEach(item=>item.remove());
+     login.querySelectorAll(".ako-night,.ako-flurry,.ako-greeting").forEach(item=>item.remove());
    }
    if(!newYear && login.dataset.newyear){
      delete login.dataset.newyear;
@@ -685,7 +646,7 @@ const LS_KEY = "cafeShift_v1";
 const ROOM_KEY = "cafeShift_room";
 const PREF_KEY = "cafeShift_remember";  // "1"/"0" : ログイン保持の希望
 const SESS_KEY = "cafeShift_session";   // {role, empId} : 自動ログイン用
-const APP_VERSION = "2026.12.25-70";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
+const APP_VERSION = "2026.12.25-71";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
 let soundOn = localStorage.getItem("cafeShift_sound")!=="0";  // 操作音 ON/OFF（この端末ごと・既定ON）
 /* 管理者ログイン通知（開発者だけ受信）。GASをデプロイしたら /exec URL をここに貼る。空なら何もしない */
 const LOGIN_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbxbhtflLJNoXtsI-xe7Jw5FZfgWrVXiftQ4wIbtwkMCaBPKtH72a180RNSKkFMFKHKD/exec";
