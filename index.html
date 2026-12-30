@@ -453,7 +453,7 @@ input.pin::placeholder{letter-spacing:10px}
           <div class="count-note" id="empSummary"></div>
         </div>
         <div id="empSchedView" style="display:none"></div>
-        <details id="friday" class="card" style="padding:16px;margin:18px auto">
+        <details hidden id="friday" class="card" style="padding:16px;margin:18px auto">
           <summary style="cursor:pointer;color:var(--coffee);font-weight:700">🔔 通知設定｜金・日曜 朝9時</summary>
           <p class="hint">毎週金曜・日曜の午前9時（日本時間）にお知らせします。</p>
           <p class="hint"><b>金曜日</b><br>来週の希望シフトを、お手すきのときに入力していただけると助かります。</p>
@@ -1168,6 +1168,7 @@ function renderEmpName(){
   const cal=document.getElementById("empCalArea");
   if(currentEmpId){
     wrap.style.display="none"; cal.style.display="block";
+    document.dispatchEvent(new Event("staff-screen"));
     const s=staffById(currentEmpId);
     document.getElementById("empWho").textContent = s ? s.name+" さん" : "スタッフ";
     if(location.hash==="#next-week" || location.hash==="#this-week"){

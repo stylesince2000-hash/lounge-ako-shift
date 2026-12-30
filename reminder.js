@@ -10,6 +10,20 @@
   let registration, subscription, publicKey;
   let busy=false;
 
+  // 配信サービスが公開されてから、スタッフ画面に設定を表示する。
+  async function checkAvailability(){
+    if(!panel.hidden || document.hidden || !currentEmpId ||
+       !document.getElementById("emp").classList.contains("active")) return;
+    try{
+      const res=await fetch(api,{cache:"no-store"});
+      if(res.ok && (await res.json()).publicKey) panel.hidden=false;
+    }catch{ /* 通信復帰後の再表示時に再確認 */ }
+  }
+  document.addEventListener("staff-screen",checkAvailability);
+  document.addEventListener("visibilitychange",checkAvailability);
+  window.addEventListener("online",checkAvailability);
+  checkAvailability();
+
   async function updateServer(sub,enabled){
     const response=await fetch(api,{
       method:"POST",headers:{"Content-Type":"application/json"},
