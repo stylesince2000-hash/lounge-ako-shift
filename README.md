@@ -1,6 +1,6 @@
 # Lounge亜子 シフトアプリ — 引き継ぎ用README（Claude Code）
 
-お店「Lounge亜子」のスマホ用シフト管理アプリ。**本体 `index.html`**（素のHTML/CSS/JS）でシフトを管理。金曜通知の導入は [FRIDAY.md](FRIDAY.md) を参照。データ同期は Firebase Realtime Database、ホスティングは **GitHub Pages 自動デプロイ**。
+お店「Lounge亜子」のスマホ用シフト管理アプリ。**本体 `index.html`**（素のHTML/CSS/JS）でシフトを管理。金曜・日曜通知の導入は [FRIDAY.md](FRIDAY.md) を参照。データ同期は Firebase Realtime Database、ホスティングは **GitHub Pages 自動デプロイ**。
 
 - 本番URL: https://stylesince2000-hash.github.io/lounge-ako-shift/
 - リポジトリ（Public）: https://github.com/stylesince2000-hash/lounge-ako-shift

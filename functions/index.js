@@ -27,12 +27,14 @@ exports.akoReminder = onRequest({...options, cors:origin}, async (req,res)=>{
   res.sendStatus(204);
 });
 
-exports.akoFriday = onSchedule({
-  ...options, schedule:"0 9 * * 5", timeZone:"Asia/Tokyo", retryCount:0
-}, async ()=>{
+async function sendReminder(day){
   const vapidDetails={subject:origin+"/lounge-ako-shift/", ...keys.value()};
   const snapshot=await devices().get();
-  await deliver(snapshot.docs, sub=>webpush.sendNotification(sub,"friday",{
-    vapidDetails, TTL: 12*3600, topic:"ako-friday", timeout:10000
+  await deliver(snapshot.docs, sub=>webpush.sendNotification(sub,day,{
+    vapidDetails, TTL: 12*3600, topic:"ako-"+day, timeout:10000
   }));
-});
+}
+
+const weekly={...options, timeZone:"Asia/Tokyo", retryCount:0};
+exports.akoFriday=onSchedule({...weekly,schedule:"0 9 * * 5"},()=>sendReminder("friday"));
+exports.akoSunday=onSchedule({...weekly,schedule:"0 9 * * 0"},()=>sendReminder("sunday"));

@@ -93,10 +93,10 @@
   window.addEventListener("pageshow",clearReminder);
   document.addEventListener("visibilitychange",clearReminder);
   navigator.serviceWorker?.addEventListener("message",event=>{
-    if(event.data!=="next-week") return;
+    if(event.data!=="next-week" && event.data!=="this-week") return;
     if(currentEmpId && document.getElementById("emp").classList.contains("active")){
-      empInputMode="week1";
+      empInputMode=event.data==="this-week"?"week0":"week1";
       empView("input");
-    }else location.hash="next-week";
+    }else location.hash=event.data;
   });
 })();
