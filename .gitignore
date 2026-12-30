@@ -14,3 +14,8 @@ _*.png
 _*.txt
 _*.pkl
 app.js
+
+node_modules/
+.firebase/
+firebase-debug*.log
+.env*

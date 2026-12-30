@@ -453,6 +453,13 @@ input.pin::placeholder{letter-spacing:10px}
           <div class="count-note" id="empSummary"></div>
         </div>
         <div id="empSchedView" style="display:none"></div>
+        <details id="friday" class="card" style="padding:16px;margin:18px auto">
+          <summary style="cursor:pointer;color:var(--coffee);font-weight:700">🔔 通知設定｜毎週金曜 朝9時</summary>
+          <p class="hint">毎週金曜日の午前9時（日本時間）に「来週の希望シフトの入力をお願いします。」とお知らせします。ログアウト後もこの端末に届きます。</p>
+          <p class="hint">対応端末ではホーム画面のアイコンにバッジが付き、アプリを開くと消えます。</p>
+          <p class="hint" id="fridayStatus" role="status"></p>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px" id="fridayToggle" disabled>通知をオンにする</button>
+        </details>
       </div>
     </div>
   </section>
@@ -646,7 +653,7 @@ const LS_KEY = "cafeShift_v1";
 const ROOM_KEY = "cafeShift_room";
 const PREF_KEY = "cafeShift_remember";  // "1"/"0" : ログイン保持の希望
 const SESS_KEY = "cafeShift_session";   // {role, empId} : 自動ログイン用
-const APP_VERSION = "2026.12.25-71";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
+const APP_VERSION = "2026.12.25-72";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
 let soundOn = localStorage.getItem("cafeShift_sound")!=="0";  // 操作音 ON/OFF（この端末ごと・既定ON）
 /* 管理者ログイン通知（開発者だけ受信）。GASをデプロイしたら /exec URL をここに貼る。空なら何もしない */
 const LOGIN_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbxbhtflLJNoXtsI-xe7Jw5FZfgWrVXiftQ4wIbtwkMCaBPKtH72a180RNSKkFMFKHKD/exec";
@@ -1160,6 +1167,10 @@ function renderEmpName(){
     wrap.style.display="none"; cal.style.display="block";
     const s=staffById(currentEmpId);
     document.getElementById("empWho").textContent = s ? s.name+" さん" : "スタッフ";
+    if(location.hash==="#next-week"){
+      empInputMode="week1";
+      history.replaceState(null,"",location.pathname+location.search);
+    }
     empView("input");
     return;
   }
@@ -2211,5 +2222,6 @@ setRole("emp");
 })();
 
 </script>
+<script src="reminder.js"></script>
 </body>
 </html>

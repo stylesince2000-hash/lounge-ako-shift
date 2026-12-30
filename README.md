@@ -1,6 +1,6 @@
 # Lounge亜子 シフトアプリ — 引き継ぎ用README（Claude Code）
 
-お店「Lounge亜子」のスマホ用シフト管理アプリ。**単一ファイル `index.html`**（素のHTML/CSS/JS）に全機能を内包。データ同期は Firebase Realtime Database、ホスティングは **GitHub Pages 自動デプロイ**。
+お店「Lounge亜子」のスマホ用シフト管理アプリ。**本体 `index.html`**（素のHTML/CSS/JS）でシフトを管理。金曜通知の導入は [FRIDAY.md](FRIDAY.md) を参照。データ同期は Firebase Realtime Database、ホスティングは **GitHub Pages 自動デプロイ**。
 
 - 本番URL: https://stylesince2000-hash.github.io/lounge-ako-shift/
 - リポジトリ（Public）: https://github.com/stylesince2000-hash/lounge-ako-shift
@@ -20,7 +20,7 @@ claude                 # このフォルダで Claude Code を起動し、まず
 ## ファイル構成
 | ファイル | 役割 | Git |
 |---|---|---|
-| `index.html` | 本体（唯一の実装ファイル） | ✅ 追跡 |
+| `index.html` | シフト管理本体 | ✅ 追跡 |
 | `logo-dark.png` / `logo-light.png` | ログイン画面／上部バーのロゴ | ✅ 追跡 |
 | `icon.png` | ホーム画面追加時のアプリアイコン（512×512） | ✅ 追跡 |
 | `manifest.json` | PWAマニフェスト（**Androidのホーム画面アイコンに必須**） | ✅ 追跡 |
