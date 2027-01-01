@@ -12,11 +12,18 @@
 
   // 配信サービスが公開されてから、スタッフ画面に設定を表示する。
   async function checkAvailability(){
-    if(!panel.hidden || document.hidden || !currentEmpId ||
+    if(document.hidden || !currentEmpId ||
        !document.getElementById("emp").classList.contains("active")) return;
+    if(!panel.hidden){
+      if(button.disabled && !busy) await prepare();
+      return;
+    }
     try{
       const res=await fetch(api,{cache:"no-store"});
-      if(res.ok && (await res.json()).publicKey) panel.hidden=false;
+      if(res.ok && (await res.json()).publicKey){
+        panel.hidden=false;
+        await prepare();
+      }
     }catch{ /* 通信復帰後の再表示時に再確認 */ }
   }
   document.addEventListener("staff-screen",checkAvailability);
@@ -33,9 +40,10 @@
   }
   function display(){
     const on=!!subscription && localStorage.getItem(enabledKey)==="1";
-    button.textContent=on?"通知をオフにする":"通知をオンにする";
+    button.textContent=on?"オン":"オフ";
+    button.setAttribute("aria-checked",String(on));
     button.disabled=false;
-    status.textContent=on?"この端末で通知を受け取ります。":"この端末の通知はオフです。";
+    status.textContent="";
   }
   async function prepare(){
     if(busy) return;
@@ -66,7 +74,6 @@
       status.textContent="通知サービスに接続できません。時間をおいて開き直してください。";
     }finally{busy=false;}
   }
-  panel.addEventListener("toggle",()=>{ if(panel.open) prepare(); });
   button.addEventListener("click",async()=>{
     if(busy) return;
     busy=true;

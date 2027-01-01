@@ -100,6 +100,8 @@ input.pin::placeholder{letter-spacing:10px}
 .btn-primary{background:linear-gradient(135deg,var(--coffee),var(--espresso));color:#f6ece0;box-shadow:var(--shadow-sm)}
 .btn-ghost{background:var(--foam);color:var(--espresso)}
 .btn-sm{width:auto;padding:9px 16px;font-size:13.5px;border-radius:11px}
+#fridayToggle[aria-checked="true"]{background:var(--coffee);color:#fff}
+#fridayStatus:empty{display:none}
 .btn-danger{background:var(--rose);color:#fff}
 .hint{color:var(--muted);font-size:12px;margin-top:14px;line-height:1.6}
 .remember{display:flex;align-items:center;gap:9px;justify-content:center;margin-top:16px;font-size:13.5px;color:var(--coffee);cursor:pointer;user-select:none;font-weight:500}
@@ -453,16 +455,13 @@ input.pin::placeholder{letter-spacing:10px}
           <div class="count-note" id="empSummary"></div>
         </div>
         <div id="empSchedView" style="display:none"></div>
-        <details hidden id="friday" class="card" style="padding:16px;margin:18px auto">
-          <summary style="cursor:pointer;color:var(--coffee);font-weight:700">🔔 通知設定｜金・日曜 朝9時</summary>
-          <p class="hint">毎週金曜・日曜の午前9時（日本時間）にお知らせします。</p>
-          <p class="hint"><b>金曜日</b><br>来週の希望シフトを、お手すきのときに入力していただけると助かります。</p>
-          <p class="hint"><b>日曜日</b><br>希望シフトの入力がまだの方は、ご協力をお願いします。いつもありがとうございます。</p>
-          <p class="hint">入力済みの方にも届きます。ログアウト後もこの端末に届きます。</p>
-          <p class="hint">対応端末ではホーム画面のアイコンにバッジが付き、アプリを開くと消えます。</p>
+        <div hidden id="friday" class="card" style="padding:12px 16px;margin:18px auto">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="color:var(--coffee);font-weight:700">お知らせ通知設定</span>
+            <button type="button" class="btn btn-ghost btn-sm" style="min-width:64px" id="fridayToggle" role="switch" aria-label="お知らせ通知設定" aria-checked="false" disabled>オフ</button>
+          </div>
           <p class="hint" id="fridayStatus" role="status"></p>
-          <button class="btn btn-ghost btn-sm" style="margin-top:12px" id="fridayToggle" disabled>通知をオンにする</button>
-        </details>
+        </div>
       </div>
     </div>
   </section>
@@ -656,7 +655,7 @@ const LS_KEY = "cafeShift_v1";
 const ROOM_KEY = "cafeShift_room";
 const PREF_KEY = "cafeShift_remember";  // "1"/"0" : ログイン保持の希望
 const SESS_KEY = "cafeShift_session";   // {role, empId} : 自動ログイン用
-const APP_VERSION = "2026.12.25-73";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
+const APP_VERSION = "2027.01.01-1";     // ★デプロイのたびに version.json と同じ値へ上げる（開きっぱなし端末の自動更新用）
 let soundOn = localStorage.getItem("cafeShift_sound")!=="0";  // 操作音 ON/OFF（この端末ごと・既定ON）
 /* 管理者ログイン通知（開発者だけ受信）。GASをデプロイしたら /exec URL をここに貼る。空なら何もしない */
 const LOGIN_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbxbhtflLJNoXtsI-xe7Jw5FZfgWrVXiftQ4wIbtwkMCaBPKtH72a180RNSKkFMFKHKD/exec";
